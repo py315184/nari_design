@@ -24,6 +24,7 @@ const lbPrev       = document.getElementById('lbPrev');
 const lbNext       = document.getElementById('lbNext');
 
 let currentIndex = 0;
+let activeGallery = [...workGallery];
 
 /* ────────────────────────────────────────
    SIDEBAR TOGGLE
@@ -181,13 +182,50 @@ function buildGallery(items) {
   });
 }
 
-buildGallery(workGallery);
+buildGallery(activeGallery);
+
+async function loadDynamicGallery() {
+  try {
+    const res = await fetch('/api/work');
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.items) && data.items.length) {
+        activeGallery = data.items;
+        buildGallery(activeGallery);
+      }
+    }
+  } catch {
+    // Fallback to static workGallery when backend is offline
+  }
+}
+
+async function checkAuthNav() {
+  const navLogin = document.getElementById('nav-login');
+  if (!navLogin) return;
+  try {
+    const res = await fetch('/api/auth/me');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.authenticated && data.user?.role === 'admin') {
+        navLogin.href = '/admin.html';
+        navLogin.querySelector('span:last-child').textContent = 'Admin Panel';
+      } else if (data.authenticated) {
+        navLogin.querySelector('span:last-child').textContent = 'Account';
+      }
+    }
+  } catch {
+    // Ignore when backend is offline
+  }
+}
+
+loadDynamicGallery();
+checkAuthNav();
 
 /* ────────────────────────────────────────
    LIGHTBOX
 ──────────────────────────────────────── */
 function openLightbox(index) {
-  if (!workGallery.length) return;
+  if (!activeGallery.length) return;
   currentIndex = index;
   updateLightboxImage();
   lightbox.classList.remove('opacity-0', 'pointer-events-none');
@@ -203,7 +241,7 @@ function closeLightbox() {
 }
 
 function updateLightboxImage() {
-  const item = workGallery[currentIndex];
+  const item = activeGallery[currentIndex];
   if (!item) return;
   lbImg.style.opacity = '0';
   setTimeout(() => {
@@ -216,14 +254,14 @@ function updateLightboxImage() {
 }
 
 lbClose.addEventListener('click', closeLightbox);
-lbPrev.addEventListener('click', () => { currentIndex = (currentIndex - 1 + workGallery.length) % workGallery.length; updateLightboxImage(); });
-lbNext.addEventListener('click', () => { currentIndex = (currentIndex + 1) % workGallery.length; updateLightboxImage(); });
+lbPrev.addEventListener('click', () => { currentIndex = (currentIndex - 1 + activeGallery.length) % activeGallery.length; updateLightboxImage(); });
+lbNext.addEventListener('click', () => { currentIndex = (currentIndex + 1) % activeGallery.length; updateLightboxImage(); });
 lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 document.addEventListener('keydown', e => {
   if (!lightbox.classList.contains('opacity-100')) return;
   if (e.key === 'Escape')     closeLightbox();
-  if (e.key === 'ArrowLeft')  { currentIndex = (currentIndex - 1 + workGallery.length) % workGallery.length; updateLightboxImage(); }
-  if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % workGallery.length; updateLightboxImage(); }
+  if (e.key === 'ArrowLeft')  { currentIndex = (currentIndex - 1 + activeGallery.length) % activeGallery.length; updateLightboxImage(); }
+  if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % activeGallery.length; updateLightboxImage(); }
 });
 
 /* ────────────────────────────────────────

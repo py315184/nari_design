@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — नारी DESIGNS</title>
+  <script type="module" src="/src/admin.js"></script>
+</head>
+<body class="bg-teal font-body text-crimson min-h-screen flex flex-col">
+
+  <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+  <main class="folk-frame relative bg-off-white m-[18px] flex-1 p-6 sm:p-10">
+    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -left-[18px]">🌸</span>
+    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -right-[18px]">🌸</span>
+    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -left-[18px]">🌸</span>
+    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -right-[18px]">🌸</span>
+
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-crimson/20 pb-5 mb-6">
+      <div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-crimson">Admin Panel — Our Work</h1>
+        <p id="adminSubtitle" class="text-xs sm:text-sm text-gray-500 mt-1">Checking admin session...</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/index.html" class="px-4 py-2 rounded-full border border-crimson/30 text-crimson text-sm font-medium hover:bg-crimson/5">
+          View Website
+        </a>
+        <button id="adminLogoutBtn" type="button" class="hidden px-4 py-2 rounded-full bg-crimson text-white text-sm font-medium hover:bg-crimson-dark cursor-pointer border-none">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Unauthorized Gate -->
+    <div id="adminGate" class="hidden max-w-md mx-auto my-12 bg-white rounded-2xl border border-crimson/20 p-8 text-center shadow-md">
+      <p class="text-3xl mb-3">🔒</p>
+      <h2 class="text-xl font-bold text-crimson">Admin Access Required</h2>
+      <p id="gateMessage" class="text-sm text-gray-500 mt-2 mb-6">
+        Please log in with an authorized admin WhatsApp number to edit "Our Work".
+      </p>
+      <a href="/login.html" class="inline-block px-6 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm">
+        Go to Login Page
+      </a>
+    </div>
+
+    <!-- Admin Content -->
+    <div id="adminContent" class="hidden space-y-8">
+      <!-- Add Design Form -->
+      <form id="addWorkForm" class="bg-white rounded-xl border border-gold/60 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-crimson mb-4">Add New Design</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input id="newTitle" type="text" required placeholder="Design Title (e.g. Red Bridal Lehenga)"
+                 class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+          <input id="newImage" type="text" required placeholder="Image URL (e.g. /images/1.jpg or https://...)"
+                 class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+          <input id="newDesc" type="text" placeholder="Short description (optional)"
+                 class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold cursor-pointer border-none">
+            + Add to Our Work
+          </button>
+          <span id="formStatus" class="text-xs text-gray-500"></span>
+        </div>
+      </form>
+
+      <!-- Existing Items -->
+      <div>
+        <h2 class="text-lg font-bold text-crimson mb-4">Current Gallery Items</h2>
+        <div id="adminWorkGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+</body>
+</html>
