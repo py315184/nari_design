@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3001;
 const TOKEN_COOKIE = 'nari_token';
 const WORK_DATA_PATH = path.join(__dirname, 'data', 'work-gallery.json');
