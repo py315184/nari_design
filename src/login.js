@@ -146,7 +146,7 @@ async function initLoginPage() {
   if (clientId) {
     peSigninBtn.setAttribute('data-client-id', clientId);
     const script = document.createElement('script');
-    script.src = 'https://www.phone.email/sign_in_with_phone.js';
+    script.src = 'https://www.phone.email/sign_in_button_v1.js';
     script.async = true;
     document.body.appendChild(script);
   } else {
