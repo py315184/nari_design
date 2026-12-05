@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Design 1",
+    "image": "/images/1.jpg",
+    "description": ""
+  },
+  {
+    "id": 2,
+    "title": "Design 2",
+    "image": "/images/design-2.jpg",
+    "description": ""
+  },
+  {
+    "id": 3,
+    "title": "Design 3",
+    "image": "/images/design-3.jpg",
+    "description": ""
+  },
+  {
+    "id": 4,
+    "title": "Design 4",
+    "image": "/images/design-4.jpg",
+    "description": ""
+  },
+  {
+    "id": 5,
+    "title": "Design 5",
+    "image": "/images/design-5.jpg",
+    "description": ""
+  },
+  {
+    "id": 6,
+    "title": "Design 6",
+    "image": "/images/design-6.jpg",
+    "description": ""
+  }
+]

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — नारी DESIGNS</title>
+  <meta name="description" content="Log in to your नारी DESIGNS account using WhatsApp mobile verification.">
+  <script type="module" src="/src/login.js"></script>
+</head>
+
+<body class="bg-teal font-body text-crimson overflow-x-hidden">
+
+  <!-- ═══ OVERLAY (mobile backdrop) ═══ -->
+  <div
+    id="overlay"
+    class="fixed inset-0 bg-black/50 z-[998] opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+
+  <!-- ═══════════════════════════════════
+       SIDEBAR NAVIGATION
+  ════════════════════════════════════ -->
+  <aside
+    id="sidebar"
+    class="fixed top-0 left-0 w-[260px] h-full bg-sidebar z-[999]
+           flex flex-col border-r-4 border-gold shadow-[4px_0_20px_rgba(0,0,0,0.3)]
+           overflow-y-auto transition-transform duration-300
+           -translate-x-full sidebar-break:translate-x-0"
+    role="navigation"
+    aria-label="Main navigation">
+
+    <!-- Brand header -->
+    <div class="bg-crimson-dark p-7 pb-5 relative border-b-[3px] border-gold flex-shrink-0">
+      <div class="flex items-baseline gap-1.5 mb-1.5">
+        <span class="font-deva text-[1.9rem] font-black text-gold drop-shadow-md">नारी</span>
+        <span class="font-serif text-[1.3rem] font-bold text-white tracking-widest">DESIGNS</span>
+      </div>
+      <p class="font-deva text-xs text-white/70 italic">आपका विश्वास, हमारी कला</p>
+      <button
+        id="sidebarClose"
+        class="sb-close absolute top-4 right-4 bg-white/15 hover:bg-white/30
+               text-white w-8 h-8 rounded-full flex items-center justify-center
+               transition-colors duration-200 sidebar-break:hidden border-none cursor-pointer text-base"
+        aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="sb-divider flex-shrink-0"></div>
+
+    <!-- Nav links -->
+    <nav class="flex flex-col gap-1.5 p-3 flex-shrink-0">
+      <a href="/index.html#home"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="/index.html#our-work"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">✂️</span>
+        <span>Our Work</span>
+      </a>
+      <a href="/index.html#contact"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">📍</span>
+        <span>Contact Us</span>
+      </a>
+      <a href="/login.html"
+         class="sb-link active relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-gold font-semibold transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">🔐</span>
+        <span>Login</span>
+      </a>
+    </nav>
+
+    <div class="sb-divider flex-shrink-0"></div>
+
+    <!-- Social links -->
+    <div class="p-3 pb-6 mt-auto">
+      <p class="text-[0.7rem] uppercase tracking-widest text-white/50 mb-2.5 pl-1">Follow Us</p>
+      <a href="https://www.instagram.com/sushma_yadav_111"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-medium text-sm text-white mb-2
+                bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]
+                hover:opacity-85 hover:translate-x-1 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 flex-shrink-0" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/919896951377"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-medium text-sm text-white
+                bg-[#25D366] hover:bg-[#1db954] hover:translate-x-1 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 flex-shrink-0" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══ HAMBURGER (mobile only) ═══ -->
+  <button
+    id="hamburger"
+    class="hamburger fixed top-4 left-4 z-[997] w-[46px] h-[46px]
+           bg-crimson border-2 border-gold rounded-lg
+           flex flex-col items-center justify-center gap-[5px]
+           shadow-[0_4px_15px_rgba(0,0,0,0.3)] transition-all duration-300
+           hover:bg-crimson-dark cursor-pointer sidebar-break:hidden"
+    aria-label="Open menu"
+    aria-expanded="false">
+    <span class="block w-[22px] h-0.5 bg-white rounded transition-all duration-300"></span>
+    <span class="block w-[22px] h-0.5 bg-white rounded transition-all duration-300"></span>
+    <span class="block w-[22px] h-0.5 bg-white rounded transition-all duration-300"></span>
+  </button>
+
+  <!-- ═══════════════════════════════════
+       MAIN CONTENT WRAPPER
+  ════════════════════════════════════ -->
+  <div id="mainWrapper" class="sidebar-break:ml-[260px] transition-[margin] duration-300 min-h-screen flex flex-col bg-teal">
+
+    <!-- Top lotus strip -->
+    <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+    <!-- Folk frame -->
+    <main class="folk-frame relative bg-off-white m-[18px] flex-1 flex items-center justify-center px-5 py-10 sm:px-10">
+      <!-- Corner ornaments -->
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -left-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -right-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -left-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -right-[18px]">🌸</span>
+
+      <!-- Top-left delicate floral twig -->
+      <svg class="hidden sm:block absolute top-5 left-5 w-24 h-24 text-crimson/35 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M10 10 Q32 35 28 75" stroke-linecap="round"/>
+        <path d="M18 22 C30 16, 40 20, 32 30 C24 30, 18 26, 18 22 Z"/>
+        <path d="M24 42 C38 34, 48 40, 38 50 C30 50, 24 46, 24 42 Z"/>
+        <path d="M22 35 C10 38, 8 48, 18 50 C24 46, 24 40, 22 35 Z"/>
+        <path d="M28 58 C40 54, 48 62, 36 68 C30 66, 28 62, 28 58 Z"/>
+      </svg>
+
+      <!-- Bottom-right delicate floral twig -->
+      <svg class="hidden sm:block absolute bottom-5 right-5 w-24 h-24 text-crimson/35 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M10 10 Q32 35 28 75" stroke-linecap="round"/>
+        <path d="M18 22 C30 16, 40 20, 32 30 C24 30, 18 26, 18 22 Z"/>
+        <path d="M24 42 C38 34, 48 40, 38 50 C30 50, 24 46, 24 42 Z"/>
+        <path d="M22 35 C10 38, 8 48, 18 50 C24 46, 24 40, 22 35 Z"/>
+        <path d="M28 58 C40 54, 48 62, 36 68 C30 66, 28 62, 28 58 Z"/>
+      </svg>
+
+      <!-- Left-side lehenga sketch illustration (matches mockup) -->
+      <svg class="hidden lg:block absolute left-8 bottom-14 w-44 h-64 text-crimson/25 pointer-events-none" viewBox="0 0 180 260" fill="none" stroke="currentColor" stroke-width="1.3">
+        <!-- Hanger -->
+        <path d="M90 12 C90 6, 98 6, 98 12 C98 16, 90 18, 90 24" stroke-linecap="round"/>
+        <path d="M62 36 L90 24 L118 36" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Blouse -->
+        <path d="M68 38 L78 34 L90 44 L102 34 L112 38 L108 72 L72 72 Z"/>
+        <path d="M74 72 L106 72 L106 82 L74 82 Z"/>
+        <!-- Lehenga skirt -->
+        <path d="M74 82 L40 228 Q90 244 140 228 L106 82" stroke-linejoin="round"/>
+        <path d="M79 82 L58 232"/>
+        <path d="M85 82 L76 235"/>
+        <path d="M92 82 L94 236"/>
+        <path d="M99 82 L114 233"/>
+        <path d="M104 82 L130 230"/>
+        <!-- Dupatta drape -->
+        <path d="M106 38 Q138 90 154 218 Q138 224 128 216 Q120 130 104 75" stroke-dasharray="3 2"/>
+      </svg>
+
+      <!-- ═══ LOGIN CARD ═══ -->
+      <div class="relative z-10 w-full max-w-[440px] bg-white/95 rounded-2xl border border-crimson/20 shadow-[0_12px_40px_rgba(107,16,48,0.12)] px-7 py-8 sm:px-10 sm:py-10 text-center">
+
+        <!-- Card Brand Header -->
+        <div class="flex items-baseline justify-center gap-1.5">
+          <span class="font-deva text-[2.3rem] font-black text-crimson leading-none">नारी</span>
+          <span class="font-serif text-[1.6rem] font-bold text-crimson tracking-widest leading-none">DESIGNS</span>
+        </div>
+        <p class="font-deva text-xs text-crimson/70 italic mt-1">"आपका विश्वास, हमारी कला"</p>
+
+        <!-- Flower Divider -->
+        <div class="flex items-center gap-3 my-4">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent to-crimson/35"></div>
+          <span class="text-base leading-none">🌸</span>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent to-crimson/35"></div>
+        </div>
+
+        <!-- Logged-out View -->
+        <div id="loginView">
+          <h1 class="text-xl font-bold text-crimson">Login to Your Account</h1>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1 mb-6">
+            Access your orders, measurements and designs
+          </p>
+
+          <!-- WhatsApp Verification Box -->
+          <div class="bg-off-white border border-gold/50 rounded-xl p-5 mb-4">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-leaf-green bg-leaf-green/10 px-3 py-1 rounded-full mb-4">
+              <span>●</span> Free WhatsApp OTP Verification
+            </div>
+
+            <!-- Phone.Email Official Widget Container -->
+            <div id="phoneEmailWidgetWrap" class="flex flex-col items-center justify-center min-h-[48px]">
+              <div id="peSigninBtn" class="pe_signin_button" data-client-id=""></div>
+            </div>
+
+            <!-- Styled Fallback / Helper Button (shown if Client ID isn't configured yet) -->
+            <button
+              id="fallbackPhoneBtn"
+              type="button"
+              class="hidden w-full mt-2 items-center justify-center gap-2.5 py-3 px-6 rounded-full
+                     bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm
+                     shadow-[0_4px_14px_rgba(139,26,74,0.3)] transition-all duration-200 cursor-pointer border-none">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 fill-current">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
+              </svg>
+              Log in with Phone
+            </button>
+          </div>
+
+          <!-- Status / Error Feedback -->
+          <div id="authStatus" class="hidden text-xs rounded-lg px-4 py-3 mt-3 text-left"></div>
+
+          <p class="text-[11px] text-gray-400 mt-4 leading-relaxed">
+            No password needed. We verify your mobile number securely via WhatsApp using Phone.Email.
+          </p>
+        </div>
+
+        <!-- Logged-in View -->
+        <div id="loggedInView" class="hidden">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-leaf-green/15 text-leaf-green flex items-center justify-center text-2xl">
+            ✓
+          </div>
+          <h2 class="text-xl font-bold text-crimson">You are Logged In</h2>
+          <p id="userPhoneDisplay" class="text-sm font-medium text-gray-700 mt-1"></p>
+          <span id="userRoleBadge" class="inline-block mt-2 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+
+          <div class="flex flex-col gap-2.5 mt-6">
+            <a id="goToAdminBtn" href="/admin.html"
+               class="hidden w-full py-3 px-6 rounded-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm transition-colors duration-200">
+              Open Admin Panel (Edit Our Work)
+            </a>
+            <a href="/index.html"
+               class="w-full py-2.5 px-6 rounded-full border-2 border-crimson/30 hover:border-crimson text-crimson font-semibold text-sm transition-colors duration-200">
+              Back to Website
+            </a>
+            <button id="logoutBtn" type="button"
+                    class="w-full py-2 text-xs text-gray-500 hover:text-crimson underline cursor-pointer bg-transparent border-none mt-1">
+              Log out
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Bottom lotus strip -->
+    <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+  </div>
+
+</body>
+</html>
