@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account &amp; Measurements — नारी DESIGNS</title>
+  <meta name="description" content="Manage your नारी DESIGNS profile and custom tailoring measurements.">
+  <script type="module" src="/src/account.js"></script>
+</head>
+
+<body class="bg-teal font-body text-crimson overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════
+       SIDEBAR NAVIGATION (desktop)
+  ════════════════════════════════════ -->
+  <aside
+    id="sidebar"
+    class="hidden sidebar-break:flex fixed top-0 left-0 w-[260px] h-full bg-sidebar z-[999]
+           flex-col border-r-4 border-gold shadow-[4px_0_20px_rgba(0,0,0,0.3)]
+           overflow-y-auto"
+    role="navigation"
+    aria-label="Main navigation">
+
+    <!-- Brand header -->
+    <div class="bg-crimson-dark p-7 pb-5 relative border-b-[3px] border-gold flex-shrink-0">
+      <div class="flex items-baseline gap-1.5 mb-1.5">
+        <span class="font-deva text-[1.9rem] font-black text-gold drop-shadow-md">नारी</span>
+        <span class="font-serif text-[1.3rem] font-bold text-white tracking-widest">DESIGNS</span>
+      </div>
+      <p class="font-deva text-xs text-white/70 italic">आपका विश्वास, हमारी कला</p>
+    </div>
+
+    <div class="sb-divider flex-shrink-0"></div>
+
+    <!-- Nav links -->
+    <nav class="flex flex-col gap-1.5 p-3 flex-shrink-0">
+      <a href="/index.html#home"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="/index.html#our-work"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">✂️</span>
+        <span>Our Work</span>
+      </a>
+      <a href="/index.html#contact"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">📍</span>
+        <span>Contact Us</span>
+      </a>
+      <a href="/account.html"
+         class="sb-link active relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-gold font-semibold transition-all duration-300
+                hover:bg-white/12 hover:text-white overflow-hidden">
+        <span id="sidebarAvatar"
+              class="w-6 h-6 rounded-full bg-gold/25 border border-gold text-gold text-[11px] font-bold flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </span>
+        <span id="sidebarAccountLabel">Account</span>
+      </a>
+    </nav>
+
+    <div class="sb-divider flex-shrink-0"></div>
+
+    <!-- Social links -->
+    <div class="p-3 pb-6 mt-auto">
+      <p class="text-[0.7rem] uppercase tracking-widest text-white/50 mb-2.5 pl-1">Follow Us</p>
+      <a href="https://www.instagram.com/sushma_yadav_111"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-medium text-sm text-white mb-2
+                bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]
+                hover:opacity-85 hover:translate-x-1 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 flex-shrink-0" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/919896951377"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-medium text-sm text-white
+                bg-[#25D366] hover:bg-[#1db954] hover:translate-x-1 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 flex-shrink-0" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════
+       HORIZONTAL NAVBAR (mobile/tablet)
+  ════════════════════════════════════ -->
+  <header
+    id="mobileNavbar"
+    class="sidebar-break:hidden sticky top-0 z-[997] w-full bg-sidebar border-b-[3px] border-gold shadow-[0_4px_15px_rgba(0,0,0,0.25)]">
+    <!-- Top brand + social row -->
+    <div class="bg-crimson-dark px-4 py-2.5 flex items-center justify-between border-b border-gold/40">
+      <div class="flex items-baseline gap-1.5">
+        <span class="font-deva text-xl font-black text-gold leading-none">नारी</span>
+        <span class="font-serif text-sm font-bold text-white tracking-widest leading-none">DESIGNS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://www.instagram.com/sushma_yadav_111"
+           target="_blank" rel="noopener" aria-label="Instagram"
+           class="w-7 h-7 rounded-full flex items-center justify-center text-white bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://wa.me/919896951377"
+           target="_blank" rel="noopener" aria-label="WhatsApp"
+           class="w-7 h-7 rounded-full flex items-center justify-center text-white bg-[#25D366]">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Horizontal nav links -->
+    <nav class="flex items-center justify-around gap-1 px-2 py-1.5 overflow-x-auto" aria-label="Mobile navigation">
+      <a href="/index.html#home"
+         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/85 hover:text-white whitespace-nowrap transition-colors">
+        <span>🏠</span><span>Home</span>
+      </a>
+      <a href="/index.html#our-work"
+         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/85 hover:text-white whitespace-nowrap transition-colors">
+        <span>✂️</span><span>Our Work</span>
+      </a>
+      <a href="/index.html#contact"
+         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/85 hover:text-white whitespace-nowrap transition-colors">
+        <span>📍</span><span>Contact</span>
+      </a>
+      <a href="/account.html"
+         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-gold bg-white/12 whitespace-nowrap transition-colors">
+        <span id="mobileAvatar"
+              class="w-5 h-5 rounded-full bg-gold/25 border border-gold text-gold text-[10px] font-bold flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </span>
+        <span id="mobileAccountLabel">Account</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       MAIN CONTENT WRAPPER
+  ════════════════════════════════════ -->
+  <div id="mainWrapper" class="sidebar-break:ml-[260px] transition-[margin] duration-300 min-h-screen flex flex-col bg-teal">
+
+    <!-- Top lotus strip -->
+    <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+    <!-- Folk frame -->
+    <main class="folk-frame relative bg-off-white m-[18px] flex-1 px-5 py-8 sm:px-10">
+      <!-- Corner ornaments -->
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -left-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -right-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -left-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -right-[18px]">🌸</span>
+
+      <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- ═══ SUPABASE AUTH CARD (shown when signed out) ═══ -->
+        <section id="authCard" class="bg-white rounded-2xl border border-gold/70 shadow-[0_8px_30px_rgba(107,16,48,0.08)] p-6 sm:p-8 animate-jump-up jump-delay-1">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-crimson/15">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-crimson">Sign In or Create Account</h2>
+              <p class="text-xs text-gray-500">Sign in to sync your tailoring profile &amp; measurements securely.</p>
+            </div>
+            <div class="inline-flex rounded-full bg-off-white p-1 border border-crimson/20">
+              <button id="tabSignIn" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson text-white cursor-pointer border-none">Sign In</button>
+              <button id="tabSignUp" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold text-crimson bg-transparent cursor-pointer border-none">Create Account</button>
+            </div>
+          </div>
+
+          <form id="authForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="signUpNameWrap" class="hidden">
+              <label for="authFullName" class="block text-xs font-semibold text-crimson mb-1">Full Name</label>
+              <input id="authFullName" type="text" placeholder="Your full name"
+                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+            </div>
+            <div id="signUpPhoneWrap" class="hidden">
+              <label for="authPhone" class="block text-xs font-semibold text-crimson mb-1">Mobile Number</label>
+              <input id="authPhone" type="tel" placeholder="+91 98XXXXXXXX"
+                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+            </div>
+            <div>
+              <label for="authEmail" class="block text-xs font-semibold text-crimson mb-1">Email</label>
+              <input id="authEmail" type="email" required placeholder="you@example.com"
+                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+            </div>
+            <div>
+              <label for="authPassword" class="block text-xs font-semibold text-crimson mb-1">Password</label>
+              <input id="authPassword" type="password" required minlength="6" placeholder="Min. 6 characters"
+                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p id="authFeedback" class="text-xs text-gray-500"></p>
+              <button id="authSubmitBtn" type="submit"
+                      class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold cursor-pointer border-none">
+                Sign In
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ═══ PROFILE HEADER CARD ═══ -->
+        <section class="bg-white rounded-2xl border border-crimson/20 shadow-[0_8px_30px_rgba(107,16,48,0.08)] p-6 sm:p-8 animate-jump-up jump-delay-1">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <!-- Circular User Symbol -->
+            <div class="relative flex-shrink-0 mx-auto sm:mx-0">
+              <div id="profileAvatarCircle"
+                   class="w-20 h-20 rounded-full bg-crimson text-white border-4 border-gold shadow-md
+                          flex items-center justify-center font-serif text-2xl font-bold select-none">
+                <svg id="profileAvatarIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-10 h-10 fill-current">
+                  <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                </svg>
+                <span id="profileAvatarInitials" class="hidden"></span>
+              </div>
+              <span id="authVerifiedDot"
+                    title="Verified"
+                    class="hidden absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-leaf-green text-white text-xs font-bold border-2 border-white flex items-center justify-center">
+                ✓
+              </span>
+            </div>
+
+            <!-- User Name & Completion -->
+            <div class="flex-1 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <h1 id="profileHeadingName" class="font-serif text-2xl font-bold text-crimson">
+                  Complete Your Profile
+                </h1>
+                <span id="authStatusBadge"
+                      class="text-[11px] font-semibold uppercase tracking-wider px-3 py-0.5 rounded-full bg-gold/20 text-crimson">
+                  Profile Setup
+                </span>
+                <button id="signOutBtn" type="button"
+                        class="hidden text-xs font-semibold text-crimson/70 hover:text-crimson underline bg-transparent border-none cursor-pointer ml-auto">
+                  Sign Out
+                </button>
+              </div>
+              <p id="profilePhoneSub" class="text-xs sm:text-sm text-gray-500 mt-1">
+                Add your name and tailoring measurements for a perfect fit.
+              </p>
+
+              <!-- Completion bar -->
+              <div class="mt-3.5 max-w-md mx-auto sm:mx-0">
+                <div class="flex items-center justify-between text-xs font-medium text-crimson/80 mb-1">
+                  <span>Profile Completion</span>
+                  <span id="completionPercent">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-crimson/10 rounded-full overflow-hidden">
+                  <div id="completionBar" class="h-full bg-gradient-to-r from-crimson to-gold rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Basic Profile Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 pt-5 border-t border-crimson/10">
+            <div>
+              <label for="profileFullName" class="block text-xs font-semibold text-crimson mb-1.5">
+                Full Name (आपका नाम)
+              </label>
+              <input id="profileFullName" type="text" placeholder="Enter your full name"
+                     class="w-full px-4 py-2.5 rounded-xl border border-crimson/25 bg-off-white/60 text-sm text-gray-800 focus:outline-none focus:border-crimson">
+            </div>
+            <div>
+              <label for="profilePhone" class="block text-xs font-semibold text-crimson mb-1.5">
+                Mobile / WhatsApp Number
+              </label>
+              <input id="profilePhone" type="tel" placeholder="+91 98XXXXXXXX"
+                     class="w-full px-4 py-2.5 rounded-xl border border-crimson/25 bg-off-white/60 text-sm text-gray-800 focus:outline-none focus:border-crimson">
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ MEASUREMENTS FORM ═══ -->
+        <form id="measurementsForm" class="space-y-6 animate-jump-up jump-delay-2">
+
+          <!-- Upper Body / Top Measurements -->
+          <section class="bg-white rounded-2xl border border-gold/60 shadow-[0_8px_30px_rgba(107,16,48,0.06)] p-6 sm:p-8">
+            <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-crimson/15">
+              <span class="text-xl">📏</span>
+              <div>
+                <h2 class="font-serif text-xl font-bold text-crimson">Add Your Measurements</h2>
+                <p class="text-xs text-gray-500">Upper Body Measurements (ऊपरी नाप — inches)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="m_bust_chest" class="block text-xs font-semibold text-gray-700 mb-1">
+                  1. Full Bust / Chest — <span class="font-deva text-crimson">सीना / चेस्ट</span> (Seena / Chest)
+                </label>
+                <div class="relative">
+                  <input id="m_bust_chest" name="bust_chest" type="number" step="0.25" min="0" placeholder="e.g. 36"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="m_natural_waist" class="block text-xs font-semibold text-gray-700 mb-1">
+                  2. Natural Waist — <span class="font-deva text-crimson">कमर</span> (Kamar)
+                </label>
+                <div class="relative">
+                  <input id="m_natural_waist" name="natural_waist" type="number" step="0.25" min="0" placeholder="e.g. 30"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="m_full_hip" class="block text-xs font-semibold text-gray-700 mb-1">
+                  3. Full Hip — <span class="font-deva text-crimson">हिप / सीट</span> (Hip / Seat)
+                </label>
+                <div class="relative">
+                  <input id="m_full_hip" name="full_hip" type="number" step="0.25" min="0" placeholder="e.g. 38"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="m_shoulder_width" class="block text-xs font-semibold text-gray-700 mb-1">
+                  4. Shoulder Width — <span class="font-deva text-crimson">तीरा / शोल्डर</span> (Teera / Shoulder)
+                </label>
+                <div class="relative">
+                  <input id="m_shoulder_width" name="shoulder_width" type="number" step="0.25" min="0" placeholder="e.g. 14.5"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="m_armhole" class="block text-xs font-semibold text-gray-700 mb-1">
+                  5. Armhole — <span class="font-deva text-crimson">आर्महोल / मुड्डा</span> (Armhole / Mudda)
+                </label>
+                <div class="relative">
+                  <input id="m_armhole" name="armhole" type="number" step="0.25" min="0" placeholder="e.g. 16"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="m_sleeve_length" class="block text-xs font-semibold text-gray-700 mb-1">
+                  6. Sleeve Length — <span class="font-deva text-crimson">आस्तीन / बाजू की लंबाई</span> (Baju ki Lambai)
+                </label>
+                <div class="relative">
+                  <input id="m_sleeve_length" name="sleeve_length" type="number" step="0.25" min="0" placeholder="e.g. 17"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-2 md:max-w-[calc(50%-0.5rem)]">
+                <label for="m_sleeve_opening" class="block text-xs font-semibold text-gray-700 mb-1">
+                  7. Sleeve Opening — <span class="font-deva text-crimson">आस्तीन की मोरी</span> (Baju ki Mori)
+                </label>
+                <div class="relative">
+                  <input id="m_sleeve_opening" name="sleeve_opening" type="number" step="0.25" min="0" placeholder="e.g. 10"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom Measurements -->
+          <section class="bg-white rounded-2xl border border-gold/60 shadow-[0_8px_30px_rgba(107,16,48,0.06)] p-6 sm:p-8">
+            <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-crimson/15">
+              <span class="text-xl">👖</span>
+              <div>
+                <h2 class="font-serif text-xl font-bold text-crimson">
+                  Bottom Measurements (<span class="font-deva">पैंट / सलवार के नाप</span>)
+                </h2>
+                <p class="text-xs text-gray-500">Pant, Salwar, Palazzo &amp; Lehenga bottom fit (inches)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="m_bottom_length" class="block text-xs font-semibold text-gray-700 mb-1">
+                  11. Bottom Length — <span class="font-deva text-crimson">पैंट / सलवार की लंबाई</span> (Pant / Salwar Lambai)
+                </label>
+                <div class="relative">
+                  <input id="m_bottom_length" name="bottom_length" type="number" step="0.25" min="0" placeholder="e.g. 38"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="m_waist_belt" class="block text-xs font-semibold text-gray-700 mb-1">
+                  12. Waist / Belt — <span class="font-deva text-crimson">कमर / नेफा</span> (Kamar / Nefa)
+                </label>
+                <div class="relative">
+                  <input id="m_waist_belt" name="waist_belt" type="number" step="0.25" min="0" placeholder="e.g. 32"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-2 md:max-w-[calc(50%-0.5rem)]">
+                <label for="m_ankle_opening" class="block text-xs font-semibold text-gray-700 mb-1">
+                  13. Ankle Opening — <span class="font-deva text-crimson">पोंचा / मोरी</span> (Poncha / Mori)
+                </label>
+                <div class="relative">
+                  <input id="m_ankle_opening" name="ankle_opening" type="number" step="0.25" min="0" placeholder="e.g. 13"
+                         class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">in</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Extra Custom Measurements (+) & Notes -->
+          <section class="bg-white rounded-2xl border border-gold/60 shadow-[0_8px_30px_rgba(107,16,48,0.06)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-crimson/15">
+              <div>
+                <h2 class="font-serif text-xl font-bold text-crimson">Extra Measurements</h2>
+                <p class="text-xs text-gray-500">Add custom measurements like Kurta Length, Neck Depth, Blouse Length, etc.</p>
+              </div>
+              <button
+                id="addExtraBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-crimson/10 hover:bg-crimson text-crimson hover:text-white font-semibold text-sm transition-colors duration-200 cursor-pointer border border-crimson/30">
+                <span class="w-5 h-5 rounded-full bg-crimson text-white flex items-center justify-center text-base leading-none font-bold">+</span>
+                <span>Add Extra</span>
+              </button>
+            </div>
+
+            <div id="extraMeasurementsList" class="space-y-3 mb-5"></div>
+
+            <div>
+              <label for="m_notes" class="block text-xs font-semibold text-gray-700 mb-1.5">
+                Fit &amp; Design Notes (Optional)
+              </label>
+              <textarea id="m_notes" name="notes" rows="2" placeholder="e.g. Prefer slightly loose sleeves, padded blouse, side zip..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-crimson"></textarea>
+            </div>
+
+            <!-- Save Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-5 border-t border-crimson/10">
+              <div class="text-xs text-gray-500">
+                <span id="saveStatusText">Ready to save your profile.</span>
+              </div>
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm shadow-[0_4px_18px_rgba(139,26,74,0.3)] transition-all duration-200 cursor-pointer border-none">
+                Save Profile &amp; Measurements
+              </button>
+            </div>
+          </section>
+
+        </form>
+      </div>
+    </main>
+
+    <!-- Bottom lotus strip -->
+    <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+  </div>
+
+</body>
+</html>

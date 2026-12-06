@@ -4,16 +4,13 @@
 // ═══════════════════════════════════════════════════════════
 import './style.css';
 import { workGallery } from './work-data.js';
+import { loadProfile, getInitials } from './account-store.js';
 
 'use strict';
 
 /* ────────────────────────────────────────
    DOM REFERENCES
 ──────────────────────────────────────── */
-const sidebar      = document.getElementById('sidebar');
-const overlay      = document.getElementById('overlay');
-const hamburger    = document.getElementById('hamburger');
-const sidebarClose = document.getElementById('sidebarClose');
 const galleryGrid  = document.getElementById('galleryGrid');
 const lightbox     = document.getElementById('lightbox');
 const lbImg        = document.getElementById('lbImg');
@@ -27,48 +24,12 @@ let currentIndex = 0;
 let activeGallery = [...workGallery];
 
 /* ────────────────────────────────────────
-   SIDEBAR TOGGLE
-──────────────────────────────────────── */
-function openSidebar() {
-  sidebar.classList.add('open');
-  sidebar.classList.remove('-translate-x-full');
-  sidebar.classList.add('translate-x-0');
-  overlay.classList.remove('opacity-0', 'pointer-events-none');
-  overlay.classList.add('opacity-100');
-  hamburger.classList.add('open');
-  hamburger.setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeSidebar() {
-  sidebar.classList.remove('open');
-  sidebar.classList.remove('translate-x-0');
-  sidebar.classList.add('-translate-x-full');
-  overlay.classList.add('opacity-0', 'pointer-events-none');
-  overlay.classList.remove('opacity-100');
-  hamburger.classList.remove('open');
-  hamburger.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-}
-
-hamburger.addEventListener('click', () =>
-  sidebar.classList.contains('open') ? closeSidebar() : openSidebar()
-);
-sidebarClose.addEventListener('click', closeSidebar);
-overlay.addEventListener('click', closeSidebar);
-
-document.querySelectorAll('.sb-link').forEach(link => {
-  link.addEventListener('click', () => {
-    if (window.innerWidth < 900) closeSidebar();
-  });
-});
-
-/* ────────────────────────────────────────
    SMOOTH SCROLL & NAVIGATION
 ──────────────────────────────────────── */
-document.querySelectorAll('.sb-link').forEach(link => {
+document.querySelectorAll('.sb-link, .mob-link').forEach(link => {
   link.addEventListener('click', function (e) {
     const id = this.getAttribute('data-target');
+    if (!id) return;
     const el = document.getElementById(id);
     if (el) {
       e.preventDefault();
@@ -77,7 +38,7 @@ document.querySelectorAll('.sb-link').forEach(link => {
   });
 });
 
-document.querySelectorAll('a[href^="#"]:not(.sb-link)').forEach(a => {
+document.querySelectorAll('a[href^="#"]:not(.sb-link):not(.mob-link)').forEach(a => {
   a.addEventListener('click', function (e) {
     const href = this.getAttribute('href');
     if (href && href.length > 1) {
@@ -99,6 +60,12 @@ const navLinks = {
   'contact':  document.getElementById('nav-contact'),
 };
 
+const mobNavLinks = {
+  'home':     document.getElementById('m-nav-home'),
+  'our-work': document.getElementById('m-nav-our-work'),
+  'contact':  document.getElementById('m-nav-contact'),
+};
+
 function setActive(id) {
   Object.values(navLinks).forEach(el => {
     if (!el) return;
@@ -108,6 +75,16 @@ function setActive(id) {
   if (navLinks[id]) {
     navLinks[id].classList.add('active', 'text-gold', 'font-semibold');
     navLinks[id].classList.remove('text-white/85');
+  }
+
+  Object.values(mobNavLinks).forEach(el => {
+    if (!el) return;
+    el.classList.remove('active', 'text-gold', 'bg-white/12', 'font-semibold');
+    el.classList.add('text-white/85', 'font-medium');
+  });
+  if (mobNavLinks[id]) {
+    mobNavLinks[id].classList.add('active', 'text-gold', 'bg-white/12', 'font-semibold');
+    mobNavLinks[id].classList.remove('text-white/85', 'font-medium');
   }
 }
 
@@ -264,13 +241,22 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % activeGallery.length; updateLightboxImage(); }
 });
 
-/* ────────────────────────────────────────
-   RESIZE HANDLER
-──────────────────────────────────────── */
-window.addEventListener('resize', () => {
-  if (window.innerWidth >= 900) {
-    closeSidebar();
+async function hydrateSidebarAccount() {
+  const avatar = document.getElementById('sidebarAvatar');
+  const label = document.getElementById('sidebarAccountLabel');
+  const mobAvatar = document.getElementById('mobileAvatar');
+  const mobLabel = document.getElementById('mobileAccountLabel');
+  const profile = await loadProfile();
+  const initials = getInitials(profile.full_name);
+  if (initials) {
+    const firstName = profile.full_name.split(/\s+/)[0];
+    if (avatar) avatar.textContent = initials;
+    if (label) label.textContent = firstName;
+    if (mobAvatar) mobAvatar.textContent = initials;
+    if (mobLabel) mobLabel.textContent = firstName;
   }
-});
+}
+
+hydrateSidebarAccount();
 
 console.log('🌸 नारी DESIGNS website loaded successfully.');

@@ -75,6 +75,39 @@
     height: 2px;
     background: linear-gradient(90deg, transparent, #E8A020, transparent);
   }
+
+  /* Springy jump-up entrance animation on page load */
+  .animate-jump-up {
+    opacity: 0;
+    animation: jumpUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .jump-delay-1 { animation-delay: 0.08s; }
+  .jump-delay-2 { animation-delay: 0.18s; }
+  .jump-delay-3 { animation-delay: 0.28s; }
+  .jump-delay-4 { animation-delay: 0.38s; }
+}
+
+@keyframes jumpUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-jump-up {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 /* ── Smooth scroll ── */
