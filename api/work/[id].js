@@ -1,6 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 const { verifyRequestAuth } = require('../_lib/auth');
+const {
+  getSupabaseAdmin,
+  sortWorkGallery,
+  isSafeImageUrl,
+  cleanupSupabaseObjectIfUnused,
+} = require('../_lib/supabase-admin');
 
 const WORK_DATA_PATH = path.join(process.cwd(), 'data', 'work-gallery.json');
 
@@ -14,30 +20,7 @@ function readWorkGallery() {
   }
 }
 
-function sortWorkGallery(items) {
-  return [...items].sort((a, b) => {
-    const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
-    if (orderDiff !== 0) return orderDiff;
-    return (Number(a.id) || 0) - (Number(b.id) || 0);
-  });
-}
-
-function isSafeImageUrl(rawUrl) {
-  if (typeof rawUrl !== 'string') return false;
-  const trimmed = rawUrl.trim();
-  if (!trimmed || trimmed.length > 1000) return false;
-  if (trimmed.startsWith('/')) {
-    return !trimmed.startsWith('//') && !trimmed.includes('\\');
-  }
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
-
-module.exports = function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'PUT' && req.method !== 'DELETE') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -50,12 +33,10 @@ module.exports = function handler(req, res) {
   if (!Number.isInteger(id) || id <= 0) {
     return res.status(400).json({ error: 'Invalid design ID.' });
   }
-  const items = readWorkGallery();
+
+  const supabaseAdmin = getSupabaseAdmin();
 
   if (req.method === 'PUT') {
-    const index = items.findIndex((item) => Number(item.id) === id);
-    if (index === -1) return res.status(404).json({ error: 'Design not found.' });
-
     let body;
     try {
       body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
@@ -63,36 +44,77 @@ module.exports = function handler(req, res) {
       return res.status(400).json({ error: 'Invalid JSON body.' });
     }
 
-    const updated = { ...items[index] };
+    const patch = {};
     if (body.title !== undefined) {
       const title = String(body.title).trim();
       if (!title || title.length > 120) {
         return res.status(400).json({ error: 'Title is required (max 120 characters).' });
       }
-      updated.title = title;
+      patch.title = title;
     }
     if (body.image !== undefined) {
       const image = String(body.image).trim();
       if (!isSafeImageUrl(image)) {
         return res.status(400).json({ error: 'A valid http(s) or relative image URL is required.' });
       }
-      updated.image = image;
+      patch.image = image;
     }
     if (body.description !== undefined) {
       const description = String(body.description).trim();
       if (description.length > 500) {
         return res.status(400).json({ error: 'Description must be 500 characters or fewer.' });
       }
-      updated.description = description;
+      patch.description = description;
     }
     if (body.sort_order !== undefined) {
       const sortOrder = Number(body.sort_order);
       if (!Number.isInteger(sortOrder)) {
         return res.status(400).json({ error: 'sort_order must be an integer.' });
       }
-      updated.sort_order = sortOrder;
+      patch.sort_order = sortOrder;
     }
 
+    if (supabaseAdmin) {
+      const { data: existing, error: findErr } = await supabaseAdmin
+        .from('work_gallery')
+        .select('id, image')
+        .eq('id', id)
+        .maybeSingle();
+
+      if (findErr) {
+        return res.status(500).json({ error: `Supabase query failed: ${findErr.message}` });
+      }
+      if (!existing) {
+        return res.status(404).json({ error: 'Design not found.' });
+      }
+
+      if (Object.keys(patch).length === 0) {
+        return res.status(400).json({ error: 'No fields provided to update.' });
+      }
+
+      const { data: updated, error: updateErr } = await supabaseAdmin
+        .from('work_gallery')
+        .update(patch)
+        .eq('id', id)
+        .select('id, title, image, description, sort_order')
+        .single();
+
+      if (updateErr) {
+        return res.status(500).json({ error: `Supabase update failed: ${updateErr.message}` });
+      }
+
+      if (patch.image && existing.image !== patch.image) {
+        await cleanupSupabaseObjectIfUnused(supabaseAdmin, existing.image);
+      }
+
+      return res.status(200).json({ item: updated, storage: 'supabase-api' });
+    }
+
+    const items = readWorkGallery();
+    const index = items.findIndex((item) => Number(item.id) === id);
+    if (index === -1) return res.status(404).json({ error: 'Design not found.' });
+
+    const updated = { ...items[index], ...patch };
     items[index] = updated;
 
     try {
@@ -101,11 +123,40 @@ module.exports = function handler(req, res) {
       return res.status(200).json({ item: updated, items: sorted });
     } catch {
       return res.status(501).json({
-        error: 'File storage is read-only on serverless hosting. Connect Supabase for live Admin edits.',
+        error: 'File storage is read-only on serverless hosting. Set SUPABASE_SERVICE_ROLE_KEY in Vercel env vars for live Admin edits.',
       });
     }
   }
 
+  // DELETE
+  if (supabaseAdmin) {
+    const { data: existing, error: findErr } = await supabaseAdmin
+      .from('work_gallery')
+      .select('id, image')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (findErr) {
+      return res.status(500).json({ error: `Supabase query failed: ${findErr.message}` });
+    }
+    if (!existing) {
+      return res.status(404).json({ error: 'Design not found.' });
+    }
+
+    const { error: delErr } = await supabaseAdmin
+      .from('work_gallery')
+      .delete()
+      .eq('id', id);
+
+    if (delErr) {
+      return res.status(500).json({ error: `Supabase delete failed: ${delErr.message}` });
+    }
+
+    await cleanupSupabaseObjectIfUnused(supabaseAdmin, existing.image);
+    return res.status(200).json({ success: true, storage: 'supabase-api' });
+  }
+
+  const items = readWorkGallery();
   const filtered = items.filter((item) => Number(item.id) !== id);
   if (filtered.length === items.length) {
     return res.status(404).json({ error: 'Design not found.' });
@@ -117,7 +168,7 @@ module.exports = function handler(req, res) {
     return res.status(200).json({ success: true, items: sorted });
   } catch {
     return res.status(501).json({
-      error: 'File storage is read-only on serverless hosting. Connect Supabase for live Admin edits.',
+      error: 'File storage is read-only on serverless hosting. Set SUPABASE_SERVICE_ROLE_KEY in Vercel env vars for live Admin edits.',
     });
   }
 };

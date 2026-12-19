@@ -294,10 +294,15 @@ async function fetchWorkItems() {
   }
 
   const res = await fetch('/api/work');
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(`Failed to reach /api/work (HTTP ${res.status}). Make sure the backend server (npm run server) is running.`);
+    throw new Error(data.error || `Failed to reach /api/work (HTTP ${res.status}). Make sure the backend server (npm run server) is running.`);
   }
-  const data = await res.json();
+  if (data.storage === 'supabase-api') {
+    storageBadge.textContent = 'Supabase Cloud';
+    storageHint.textContent = 'Photos upload to work-gallery bucket via server API & sync live everywhere.';
+    try { localStorage.setItem('nari_gallery_source', 'supabase'); } catch { /* ignore */ }
+  }
   return Array.isArray(data.items) ? data.items : [];
 }
 

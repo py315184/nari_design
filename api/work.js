@@ -1,6 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 const { verifyRequestAuth } = require('./_lib/auth');
+const {
+  getSupabaseAdmin,
+  sortWorkGallery,
+  isSafeImageUrl,
+} = require('./_lib/supabase-admin');
 
 const WORK_DATA_PATH = path.join(process.cwd(), 'data', 'work-gallery.json');
 
@@ -14,31 +19,26 @@ function readWorkGallery() {
   }
 }
 
-function sortWorkGallery(items) {
-  return [...items].sort((a, b) => {
-    const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
-    if (orderDiff !== 0) return orderDiff;
-    return (Number(a.id) || 0) - (Number(b.id) || 0);
-  });
-}
+module.exports = async function handler(req, res) {
+  const supabaseAdmin = getSupabaseAdmin();
 
-function isSafeImageUrl(rawUrl) {
-  if (typeof rawUrl !== 'string') return false;
-  const trimmed = rawUrl.trim();
-  if (!trimmed || trimmed.length > 1000) return false;
-  if (trimmed.startsWith('/')) {
-    return !trimmed.startsWith('//') && !trimmed.includes('\\');
-  }
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
-
-module.exports = function handler(req, res) {
   if (req.method === 'GET') {
+    if (supabaseAdmin) {
+      const { data, error } = await supabaseAdmin
+        .from('work_gallery')
+        .select('id, title, image, description, sort_order')
+        .order('sort_order', { ascending: true })
+        .order('id', { ascending: true });
+
+      if (error) {
+        return res.status(500).json({ error: `Supabase query failed: ${error.message}` });
+      }
+      return res.status(200).json({
+        items: Array.isArray(data) ? data : [],
+        storage: 'supabase-api',
+      });
+    }
+
     return res.status(200).json({
       items: sortWorkGallery(readWorkGallery()),
       storage: 'readonly-json',
@@ -71,13 +71,44 @@ module.exports = function handler(req, res) {
       return res.status(400).json({ error: 'Description must be 500 characters or fewer.' });
     }
 
+    const hasExplicitSort =
+      body.sort_order !== undefined &&
+      body.sort_order !== null &&
+      body.sort_order !== '' &&
+      Number.isInteger(Number(body.sort_order));
+
+    if (supabaseAdmin) {
+      let sortOrder;
+      if (hasExplicitSort) {
+        sortOrder = Number(body.sort_order);
+      } else {
+        const { data: lastRows } = await supabaseAdmin
+          .from('work_gallery')
+          .select('sort_order')
+          .order('sort_order', { ascending: false })
+          .limit(1);
+        sortOrder = Array.isArray(lastRows) && lastRows.length
+          ? (Number(lastRows[0].sort_order) || 0) + 1
+          : 0;
+      }
+
+      const { data: inserted, error } = await supabaseAdmin
+        .from('work_gallery')
+        .insert({ title, image, description, sort_order: sortOrder })
+        .select('id, title, image, description, sort_order')
+        .single();
+
+      if (error) {
+        return res.status(500).json({ error: `Supabase insert failed: ${error.message}` });
+      }
+      return res.status(201).json({ item: inserted, storage: 'supabase-api' });
+    }
+
     try {
       const items = readWorkGallery();
       const nextId = items.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
       const maxSort = items.reduce((max, item) => Math.max(max, Number(item.sort_order) || 0), -1);
-      const sortOrder = Number.isInteger(Number(body.sort_order)) && body.sort_order !== undefined && body.sort_order !== ''
-        ? Number(body.sort_order)
-        : maxSort + 1;
+      const sortOrder = hasExplicitSort ? Number(body.sort_order) : maxSort + 1;
       const newItem = {
         id: nextId,
         title,
@@ -91,7 +122,7 @@ module.exports = function handler(req, res) {
       return res.status(201).json({ item: newItem, items: sorted });
     } catch {
       return res.status(501).json({
-        error: 'File storage is read-only on serverless hosting. Connect Supabase (work_gallery + work-gallery bucket) for live Admin edits.',
+        error: 'File storage is read-only on serverless hosting. Set SUPABASE_SERVICE_ROLE_KEY in Vercel env vars for live Admin edits.',
       });
     }
   }
