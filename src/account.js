@@ -9,12 +9,10 @@ import {
   signOutUser,
   computeProfileCompletion,
   getInitials,
+  getPhoneEmailClientId,
+  verifyPhoneEmailLogin,
+  syncNavUI,
 } from './account-store.js';
-
-const sidebarAvatar = document.getElementById('sidebarAvatar');
-const sidebarAccountLabel = document.getElementById('sidebarAccountLabel');
-const mobileAvatar = document.getElementById('mobileAvatar');
-const mobileAccountLabel = document.getElementById('mobileAccountLabel');
 
 const profileAvatarIcon = document.getElementById('profileAvatarIcon');
 const profileAvatarInitials = document.getElementById('profileAvatarInitials');
@@ -24,6 +22,7 @@ const authStatusBadge = document.getElementById('authStatusBadge');
 const profilePhoneSub = document.getElementById('profilePhoneSub');
 const completionPercent = document.getElementById('completionPercent');
 const completionBar = document.getElementById('completionBar');
+const adminQuickBar = document.getElementById('adminQuickBar');
 
 const profileFullName = document.getElementById('profileFullName');
 const profilePhone = document.getElementById('profilePhone');
@@ -34,6 +33,9 @@ const extraMeasurementsList = document.getElementById('extraMeasurementsList');
 const saveStatusText = document.getElementById('saveStatusText');
 
 const authCard = document.getElementById('authCard');
+const peSigninBtn = document.getElementById('peSigninBtn');
+const fallbackPhoneBtn = document.getElementById('fallbackPhoneBtn');
+const phoneAuthFeedback = document.getElementById('phoneAuthFeedback');
 const tabSignIn = document.getElementById('tabSignIn');
 const tabSignUp = document.getElementById('tabSignUp');
 const signUpNameWrap = document.getElementById('signUpNameWrap');
@@ -44,6 +46,7 @@ const authFeedback = document.getElementById('authFeedback');
 const signOutBtn = document.getElementById('signOutBtn');
 
 let authMode = 'signin';
+let phoneWidgetLoaded = false;
 
 const CORE_MEASUREMENT_KEYS = [
   'bust_chest',
@@ -69,29 +72,28 @@ function updateAvatarAndHeader(profile, measurements) {
   const initials = getInitials(name);
 
   if (initials) {
-    const firstName = name.split(/\s+/)[0];
     profileAvatarIcon.classList.add('hidden');
     profileAvatarInitials.textContent = initials;
     profileAvatarInitials.classList.remove('hidden');
-
-    if (sidebarAvatar) sidebarAvatar.textContent = initials;
-    if (sidebarAccountLabel) sidebarAccountLabel.textContent = firstName;
-    if (mobileAvatar) mobileAvatar.textContent = initials;
-    if (mobileAccountLabel) mobileAccountLabel.textContent = firstName;
     profileHeadingName.textContent = name;
   } else {
     profileAvatarIcon.classList.remove('hidden');
     profileAvatarInitials.classList.add('hidden');
-    if (sidebarAccountLabel) sidebarAccountLabel.textContent = 'Account';
-    if (mobileAccountLabel) mobileAccountLabel.textContent = 'Account';
-    profileHeadingName.textContent = 'Complete Your Profile';
+    profileHeadingName.textContent = profile.authenticated
+      ? (profile.role === 'admin' ? 'Admin Account' : 'Verified Member')
+      : 'Complete Your Profile';
   }
+
+  syncNavUI(profile);
+
+  const isAdmin = Boolean(profile.authenticated && profile.role === 'admin');
+  adminQuickBar?.classList.toggle('hidden', !isAdmin);
 
   if (profile.authenticated) {
     authCard?.classList.add('hidden');
     signOutBtn?.classList.remove('hidden');
     authVerifiedDot.classList.remove('hidden');
-    authStatusBadge.textContent = profile.role === 'admin' ? 'Verified Admin' : 'Verified Member';
+    authStatusBadge.textContent = isAdmin ? 'Verified Admin' : 'Verified Member';
     authStatusBadge.classList.remove('bg-gold/20', 'text-crimson');
     authStatusBadge.classList.add('bg-leaf-green/15', 'text-leaf-green');
   } else {
@@ -105,6 +107,8 @@ function updateAvatarAndHeader(profile, measurements) {
 
   if (profile.phone) {
     profilePhoneSub.textContent = `WhatsApp: ${profile.phone}`;
+  } else if (profile.email) {
+    profilePhoneSub.textContent = `Signed in as ${profile.email}`;
   } else {
     profilePhoneSub.textContent = 'Add your name and tailoring measurements for a perfect fit.';
   }
@@ -173,6 +177,48 @@ function collectFormValues() {
 /* ────────────────────────────────────────
    INIT & EVENTS
 ──────────────────────────────────────── */
+function showPhoneStatus(message, isError = false) {
+  if (!phoneAuthFeedback) return;
+  phoneAuthFeedback.textContent = message;
+  phoneAuthFeedback.classList.remove('hidden', 'text-red-600', 'text-leaf-green', 'text-gray-600');
+  phoneAuthFeedback.classList.add(isError ? 'text-red-600' : 'text-leaf-green', 'font-semibold');
+}
+
+window.phoneEmailListener = async function (userObj) {
+  const userJsonUrl = userObj?.user_json_url;
+  if (!userJsonUrl) {
+    showPhoneStatus('Verification did not return a valid token. Please try again.', true);
+    return;
+  }
+
+  showPhoneStatus('Verifying your WhatsApp number securely...');
+  try {
+    await verifyPhoneEmailLogin(userJsonUrl);
+    await initAccountPage();
+  } catch (err) {
+    showPhoneStatus(err.message || 'Could not reach backend server (`npm run server`).', true);
+  }
+};
+
+async function initPhoneEmailWidget() {
+  if (phoneWidgetLoaded || !peSigninBtn) return;
+  const clientId = await getPhoneEmailClientId();
+  if (clientId) {
+    phoneWidgetLoaded = true;
+    peSigninBtn.setAttribute('data-client-id', clientId);
+    const script = document.createElement('script');
+    script.src = 'https://www.phone.email/sign_in_button_v1.js';
+    script.async = true;
+    document.body.appendChild(script);
+  } else if (fallbackPhoneBtn) {
+    fallbackPhoneBtn.classList.remove('hidden');
+    fallbackPhoneBtn.classList.add('inline-flex');
+    fallbackPhoneBtn.addEventListener('click', () => {
+      showPhoneStatus('Start the backend server (`npm run server`) with PHONE_EMAIL_CLIENT_ID set in .env.', true);
+    });
+  }
+}
+
 async function initAccountPage() {
   currentProfile = await loadProfile();
   currentMeasurements = await loadMeasurements(currentProfile.phone);
@@ -198,6 +244,10 @@ async function initAccountPage() {
   }
 
   updateAvatarAndHeader(currentProfile, currentMeasurements);
+
+  if (!currentProfile.authenticated) {
+    await initPhoneEmailWidget();
+  }
 }
 
 profileFullName.addEventListener('input', () => {

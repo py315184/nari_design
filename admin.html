@@ -6,74 +6,230 @@
   <title>Admin Panel — नारी DESIGNS</title>
   <script type="module" src="/src/admin.js"></script>
 </head>
-<body class="bg-teal font-body text-crimson min-h-screen flex flex-col">
+<body class="bg-teal font-body text-crimson overflow-x-hidden min-h-screen flex flex-col">
 
-  <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+  <!-- ═══════════════════════════════════
+       SIDEBAR NAVIGATION (desktop)
+  ════════════════════════════════════ -->
+  <aside
+    id="sidebar"
+    class="hidden sidebar-break:flex fixed top-0 left-0 w-[260px] h-full bg-sidebar z-[999]
+           flex-col border-r-4 border-gold shadow-[4px_0_20px_rgba(0,0,0,0.3)]
+           overflow-y-auto"
+    role="navigation"
+    aria-label="Main navigation">
 
-  <main class="folk-frame relative bg-off-white m-[18px] flex-1 p-6 sm:p-10">
-    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -left-[18px]">🌸</span>
-    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -right-[18px]">🌸</span>
-    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -left-[18px]">🌸</span>
-    <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -right-[18px]">🌸</span>
-
-    <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-crimson/20 pb-5 mb-6">
-      <div>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-crimson">Admin Panel — Our Work</h1>
-        <p id="adminSubtitle" class="text-xs sm:text-sm text-gray-500 mt-1">Checking admin session...</p>
+    <div class="bg-crimson-dark p-7 pb-5 relative border-b-[3px] border-gold flex-shrink-0">
+      <div class="flex items-baseline gap-1.5 mb-1.5">
+        <span class="font-deva text-[1.9rem] font-black text-gold drop-shadow-md">नारी</span>
+        <span class="font-serif text-[1.3rem] font-bold text-white tracking-widest">DESIGNS</span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="/index.html" class="px-4 py-2 rounded-full border border-crimson/30 text-crimson text-sm font-medium hover:bg-crimson/5">
-          View Website
-        </a>
-        <button id="adminLogoutBtn" type="button" class="hidden px-4 py-2 rounded-full bg-crimson text-white text-sm font-medium hover:bg-crimson-dark cursor-pointer border-none">
-          Logout
-        </button>
-      </div>
+      <p class="font-deva text-xs text-white/70 italic">आपका विश्वास, हमारी कला</p>
     </div>
 
-    <!-- Unauthorized Gate -->
-    <div id="adminGate" class="hidden max-w-md mx-auto my-12 bg-white rounded-2xl border border-crimson/20 p-8 text-center shadow-md">
-      <p class="text-3xl mb-3">🔒</p>
-      <h2 class="text-xl font-bold text-crimson">Admin Access Required</h2>
-      <p id="gateMessage" class="text-sm text-gray-500 mt-2 mb-6">
-        Please log in with an authorized admin WhatsApp number to edit "Our Work".
-      </p>
-      <a href="/login.html" class="inline-block px-6 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm">
-        Go to Login Page
+    <div class="sb-divider flex-shrink-0"></div>
+
+    <nav class="flex flex-col gap-1.5 p-3 flex-shrink-0">
+      <a href="/index.html#home"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/15 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="/index.html#our-work"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/15 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">✂️</span>
+        <span>Our Work</span>
+      </a>
+      <a href="/index.html#contact"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/15 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">📍</span>
+        <span>Contact Us</span>
+      </a>
+      <a href="/account.html"
+         class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-white/85 font-medium transition-all duration-300
+                hover:bg-white/15 hover:text-white overflow-hidden">
+        <span id="sidebarAvatar"
+              class="w-6 h-6 rounded-full bg-gold/25 border border-gold text-gold text-[11px] font-bold flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </span>
+        <span id="sidebarAccountLabel">Account</span>
+      </a>
+      <a href="/admin.html" id="nav-admin"
+         class="sb-link active relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-gold font-semibold bg-white/10 transition-all duration-300
+                hover:bg-white/20 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">🛠️</span>
+        <span>Admin Panel</span>
+      </a>
+    </nav>
+
+    <div class="sb-divider flex-shrink-0"></div>
+
+    <div class="p-3 pb-6 mt-auto">
+      <p class="text-[0.7rem] uppercase tracking-widest text-white/50 mb-2.5 pl-1">Follow Us</p>
+      <a href="https://www.instagram.com/sushma_yadav_111"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-medium text-sm text-white mb-2
+                bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]
+                hover:opacity-85 hover:translate-x-1 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 flex-shrink-0" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/919896951377"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-medium text-sm text-white
+                bg-[#25D366] hover:bg-[#1db954] hover:translate-x-1 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 flex-shrink-0" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
       </a>
     </div>
+  </aside>
 
-    <!-- Admin Content -->
-    <div id="adminContent" class="hidden space-y-8">
-      <!-- Add Design Form -->
-      <form id="addWorkForm" class="bg-white rounded-xl border border-gold/60 p-5 sm:p-6 shadow-sm">
-        <h2 class="text-lg font-bold text-crimson mb-4">Add New Design</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <input id="newTitle" type="text" required placeholder="Design Title (e.g. Red Bridal Lehenga)"
-                 class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
-          <input id="newImage" type="text" required placeholder="Image URL (e.g. /images/1.jpg or https://...)"
-                 class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
-          <input id="newDesc" type="text" placeholder="Short description (optional)"
-                 class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
-        </div>
-        <div class="mt-4 flex items-center gap-3">
-          <button type="submit" class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold cursor-pointer border-none">
-            + Add to Our Work
-          </button>
-          <span id="formStatus" class="text-xs text-gray-500"></span>
-        </div>
-      </form>
-
-      <!-- Existing Items -->
-      <div>
-        <h2 class="text-lg font-bold text-crimson mb-4">Current Gallery Items</h2>
-        <div id="adminWorkGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  <!-- ═══════════════════════════════════
+       HORIZONTAL NAVBAR (mobile/tablet)
+  ════════════════════════════════════ -->
+  <header
+    id="mobileNavbar"
+    class="sidebar-break:hidden sticky top-0 z-[997] w-full bg-sidebar border-b-[3px] border-gold shadow-[0_4px_15px_rgba(0,0,0,0.28)]">
+    <div class="bg-crimson-dark px-4 py-2.5 flex items-center justify-between border-b border-gold/40">
+      <div class="flex items-baseline gap-1.5">
+        <span class="font-deva text-xl font-black text-gold leading-none">नारी</span>
+        <span class="font-serif text-sm font-bold text-white tracking-widest leading-none">DESIGNS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://www.instagram.com/sushma_yadav_111"
+           target="_blank" rel="noopener" aria-label="Instagram"
+           class="w-7 h-7 rounded-full flex items-center justify-center text-white bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] border border-white/25 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://wa.me/919896951377"
+           target="_blank" rel="noopener" aria-label="WhatsApp"
+           class="w-7 h-7 rounded-full flex items-center justify-center text-white bg-[#25D366] border border-white/25 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
       </div>
     </div>
-  </main>
+    <nav class="flex items-center justify-center sm:justify-start flex-wrap gap-2 px-3 py-2.5 bg-sidebar/95" aria-label="Mobile navigation">
+      <a href="/index.html#home"
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
+        <span>🏠</span><span>Home</span>
+      </a>
+      <a href="/index.html#our-work"
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
+        <span>✂️</span><span>Our Work</span>
+      </a>
+      <a href="/index.html#contact"
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
+        <span>📍</span><span>Contact</span>
+      </a>
+      <a href="/account.html"
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
+        <span id="mobileAvatar"
+              class="w-4 h-4 rounded-full bg-gold/25 border border-gold text-gold text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-2.5 h-2.5 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </span>
+        <span id="mobileAccountLabel">Account</span>
+      </a>
+      <a href="/admin.html" id="m-nav-admin"
+         class="mob-link active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
+                bg-gold text-crimson-dark border border-gold shadow-[0_2px_8px_rgba(232,160,32,0.35)]
+                whitespace-nowrap transition-all duration-200 active:scale-95">
+        <span>🛠️</span><span>Admin</span>
+      </a>
+    </nav>
+  </header>
 
-  <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+  <div id="mainWrapper" class="sidebar-break:ml-[260px] transition-[margin] duration-300 min-h-screen flex flex-col bg-teal">
+    <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+
+    <main class="folk-frame relative bg-off-white m-[18px] flex-1 p-6 sm:p-10">
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -left-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -top-[18px] -right-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -left-[18px]">🌸</span>
+      <span class="corner-orn absolute text-[1.8rem] leading-none pointer-events-none z-10 drop-shadow -bottom-[18px] -right-[18px]">🌸</span>
+
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-crimson/20 pb-5 mb-6">
+        <div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-crimson">Admin Panel — Our Work</h1>
+          <p id="adminSubtitle" class="text-xs sm:text-sm text-gray-500 mt-1">Checking admin session...</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/account.html" class="px-4 py-2 rounded-full border border-crimson/30 text-crimson text-sm font-medium hover:bg-crimson/5">
+            My Account
+          </a>
+          <a href="/index.html" class="px-4 py-2 rounded-full border border-crimson/30 text-crimson text-sm font-medium hover:bg-crimson/5">
+            View Website
+          </a>
+          <button id="adminLogoutBtn" type="button" class="hidden px-4 py-2 rounded-full bg-crimson text-white text-sm font-medium hover:bg-crimson-dark cursor-pointer border-none">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Unauthorized Gate -->
+      <div id="adminGate" class="hidden max-w-md mx-auto my-12 bg-white rounded-2xl border border-crimson/20 p-8 text-center shadow-md">
+        <p class="text-3xl mb-3">🔒</p>
+        <h2 class="text-xl font-bold text-crimson">Admin Access Required</h2>
+        <p id="gateMessage" class="text-sm text-gray-500 mt-2 mb-6">
+          Please sign in with an authorized admin WhatsApp number or admin account to edit "Our Work".
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="/account.html" class="w-full sm:w-auto inline-block px-6 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm">
+            Sign In on Account Page
+          </a>
+          <a href="/login.html" class="w-full sm:w-auto inline-block px-5 py-3 rounded-full border border-crimson/30 text-crimson font-semibold text-sm hover:bg-crimson/5">
+            WhatsApp OTP Login
+          </a>
+        </div>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminContent" class="hidden space-y-8">
+        <!-- Add Design Form -->
+        <form id="addWorkForm" class="bg-white rounded-xl border border-gold/60 p-5 sm:p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-crimson mb-4">Add New Design</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input id="newTitle" type="text" required placeholder="Design Title (e.g. Red Bridal Lehenga)"
+                   class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+            <input id="newImage" type="text" required placeholder="Image URL (e.g. /images/1.jpg or https://...)"
+                   class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+            <input id="newDesc" type="text" placeholder="Short description (optional)"
+                   class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-crimson">
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold cursor-pointer border-none">
+              + Add to Our Work
+            </button>
+            <span id="formStatus" class="text-xs text-gray-500"></span>
+          </div>
+        </form>
+
+        <!-- Existing Items -->
+        <div>
+          <h2 class="text-lg font-bold text-crimson mb-4">Current Gallery Items</h2>
+          <div id="adminWorkGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="lotus-strip w-full bg-gold h-9 flex items-center overflow-hidden flex-shrink-0"></div>
+  </div>
 
 </body>
 </html>

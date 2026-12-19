@@ -16,6 +16,7 @@ export const DEFAULT_PROFILE = {
   phone: '',
   role: 'customer',
   authenticated: false,
+  authProvider: null,
 };
 
 export const DEFAULT_MEASUREMENTS = {
@@ -33,6 +34,49 @@ export const DEFAULT_MEASUREMENTS = {
   notes: '',
   updated_at: null,
 };
+
+export async function getBackendAuthUser() {
+  try {
+    const res = await fetch('/api/auth/me');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (data.authenticated && data.user) {
+      return data.user;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getPhoneEmailClientId() {
+  let clientId = (import.meta.env.VITE_PHONE_EMAIL_CLIENT_ID || '').trim();
+  try {
+    const res = await fetch('/api/config');
+    if (res.ok) {
+      const cfg = await res.json();
+      if (cfg.phoneEmailClientId) {
+        clientId = cfg.phoneEmailClientId;
+      }
+    }
+  } catch {
+    // Backend may be offline
+  }
+  return clientId;
+}
+
+export async function verifyPhoneEmailLogin(userJsonUrl) {
+  const res = await fetch('/api/auth/phone-login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_json_url: userJsonUrl }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'WhatsApp verification failed.');
+  }
+  return data;
+}
 
 export async function getAuthenticatedUser() {
   if (!isSupabaseConfigured) return null;
@@ -77,14 +121,23 @@ export async function signUpWithEmail(email, password, fullName = '', phone = ''
 
 export async function signOutUser() {
   if (isSupabaseConfigured) {
-    await supabase.auth.signOut();
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // ignore Supabase signOut errors
+    }
+  }
+  try {
+    await fetch('/api/auth/logout', { method: 'POST' });
+  } catch {
+    // ignore backend offline errors
   }
   localStorage.removeItem(PROFILE_STORAGE_KEY);
   localStorage.removeItem(MEASUREMENTS_STORAGE_KEY);
 }
 
 /**
- * Loads user profile from Supabase `profiles` (for authenticated user) or localStorage.
+ * Loads user profile from Phone.Email backend session, Supabase `profiles`, and localStorage.
  */
 export async function loadProfile() {
   let saved = { ...DEFAULT_PROFILE };
@@ -95,37 +148,56 @@ export async function loadProfile() {
     // ignore storage errors
   }
 
-  const user = await getAuthenticatedUser();
-  if (!user) {
-    return { ...saved, id: null, authenticated: false };
+  const [backendUser, supabaseUser] = await Promise.all([
+    getBackendAuthUser(),
+    getAuthenticatedUser(),
+  ]);
+
+  if (!backendUser && !supabaseUser) {
+    return { ...saved, id: null, role: 'customer', authenticated: false, authProvider: null };
   }
 
-  saved = {
-    ...saved,
-    id: user.id,
-    email: user.email || '',
-    full_name: user.user_metadata?.full_name || saved.full_name,
-    phone: user.phone || user.user_metadata?.phone || saved.phone,
-    authenticated: true,
-  };
-
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('id, full_name, phone, role')
-    .eq('id', user.id)
-    .maybeSingle();
-
-  if (!error && data) {
+  if (backendUser) {
+    const backendName = [backendUser.firstName, backendUser.lastName].filter(Boolean).join(' ').trim();
     saved = {
       ...saved,
-      id: data.id,
-      full_name: data.full_name || saved.full_name,
-      phone: data.phone || saved.phone,
-      role: data.role || 'customer',
+      full_name: saved.full_name || backendName,
+      phone: saved.phone || backendUser.fullPhone || '',
+      role: backendUser.role === 'admin' ? 'admin' : saved.role,
+      authenticated: true,
+      authProvider: supabaseUser ? 'both' : 'phone',
     };
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(saved));
   }
 
+  if (supabaseUser) {
+    saved = {
+      ...saved,
+      id: supabaseUser.id,
+      email: supabaseUser.email || saved.email,
+      full_name: supabaseUser.user_metadata?.full_name || saved.full_name,
+      phone: supabaseUser.phone || supabaseUser.user_metadata?.phone || saved.phone,
+      authenticated: true,
+      authProvider: backendUser ? 'both' : 'supabase',
+    };
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, full_name, phone, role')
+      .eq('id', supabaseUser.id)
+      .maybeSingle();
+
+    if (!error && data) {
+      saved = {
+        ...saved,
+        id: data.id,
+        full_name: data.full_name || saved.full_name,
+        phone: data.phone || saved.phone,
+        role: (data.role === 'admin' || backendUser?.role === 'admin') ? 'admin' : 'customer',
+      };
+    }
+  }
+
+  localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(saved));
   return saved;
 }
 
@@ -283,4 +355,37 @@ export function getInitials(name) {
   if (!parts.length) return '';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+/**
+ * Syncs sidebar and mobile topbar account label, initials avatar, and admin link.
+ */
+export function syncNavUI(profile) {
+  const avatar = document.getElementById('sidebarAvatar');
+  const label = document.getElementById('sidebarAccountLabel');
+  const mobAvatar = document.getElementById('mobileAvatar');
+  const mobLabel = document.getElementById('mobileAccountLabel');
+  const navAdmin = document.getElementById('nav-admin');
+  const mobNavAdmin = document.getElementById('m-nav-admin');
+
+  const name = (profile?.full_name || '').trim();
+  const initials = getInitials(name);
+
+  if (initials) {
+    const firstName = name.split(/\s+/)[0];
+    if (avatar) avatar.textContent = initials;
+    if (label) label.textContent = firstName;
+    if (mobAvatar) mobAvatar.textContent = initials;
+    if (mobLabel) mobLabel.textContent = firstName;
+  } else {
+    const fallbackLabel = profile?.authenticated
+      ? (profile.role === 'admin' ? 'Admin' : 'Account')
+      : 'Account';
+    if (label) label.textContent = fallbackLabel;
+    if (mobLabel) mobLabel.textContent = fallbackLabel;
+  }
+
+  const isAdmin = Boolean(profile?.authenticated && profile?.role === 'admin');
+  if (navAdmin) navAdmin.classList.toggle('hidden', !isAdmin);
+  if (mobNavAdmin) mobNavAdmin.classList.toggle('hidden', !isAdmin);
 }

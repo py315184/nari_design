@@ -4,7 +4,8 @@
 // ═══════════════════════════════════════════════════════════
 import './style.css';
 import { workGallery } from './work-data.js';
-import { loadProfile, getInitials } from './account-store.js';
+import { loadProfile, syncNavUI } from './account-store.js';
+import { supabase, isSupabaseConfigured } from './supabase.js';
 
 'use strict';
 
@@ -66,6 +67,22 @@ const mobNavLinks = {
   'contact':  document.getElementById('m-nav-contact'),
 };
 
+const MOB_ACTIVE_CLASSES = [
+  'active',
+  'bg-gold',
+  'text-crimson-dark',
+  'border-gold',
+  'shadow-[0_2px_8px_rgba(232,160,32,0.35)]',
+  'font-bold',
+];
+const MOB_INACTIVE_CLASSES = [
+  'bg-crimson-dark/55',
+  'text-white',
+  'border-gold/40',
+  'shadow-[0_2px_6px_rgba(0,0,0,0.2)]',
+  'font-semibold',
+];
+
 function setActive(id) {
   Object.values(navLinks).forEach(el => {
     if (!el) return;
@@ -79,12 +96,12 @@ function setActive(id) {
 
   Object.values(mobNavLinks).forEach(el => {
     if (!el) return;
-    el.classList.remove('active', 'text-gold', 'bg-white/12', 'font-semibold');
-    el.classList.add('text-white/85', 'font-medium');
+    el.classList.remove(...MOB_ACTIVE_CLASSES);
+    el.classList.add(...MOB_INACTIVE_CLASSES);
   });
   if (mobNavLinks[id]) {
-    mobNavLinks[id].classList.add('active', 'text-gold', 'bg-white/12', 'font-semibold');
-    mobNavLinks[id].classList.remove('text-white/85', 'font-medium');
+    mobNavLinks[id].classList.remove(...MOB_INACTIVE_CLASSES);
+    mobNavLinks[id].classList.add(...MOB_ACTIVE_CLASSES);
   }
 }
 
@@ -162,6 +179,23 @@ function buildGallery(items) {
 buildGallery(activeGallery);
 
 async function loadDynamicGallery() {
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('work_gallery')
+        .select('id, title, image, description')
+        .order('sort_order', { ascending: true })
+        .order('id', { ascending: true });
+      if (!error && Array.isArray(data) && data.length) {
+        activeGallery = data;
+        buildGallery(activeGallery);
+        return;
+      }
+    } catch {
+      // Fallback to /api/work
+    }
+  }
+
   try {
     const res = await fetch('/api/work');
     if (res.ok) {
@@ -176,27 +210,7 @@ async function loadDynamicGallery() {
   }
 }
 
-async function checkAuthNav() {
-  const navLogin = document.getElementById('nav-login');
-  if (!navLogin) return;
-  try {
-    const res = await fetch('/api/auth/me');
-    if (res.ok) {
-      const data = await res.json();
-      if (data.authenticated && data.user?.role === 'admin') {
-        navLogin.href = '/admin.html';
-        navLogin.querySelector('span:last-child').textContent = 'Admin Panel';
-      } else if (data.authenticated) {
-        navLogin.querySelector('span:last-child').textContent = 'Account';
-      }
-    }
-  } catch {
-    // Ignore when backend is offline
-  }
-}
-
 loadDynamicGallery();
-checkAuthNav();
 
 /* ────────────────────────────────────────
    LIGHTBOX
@@ -242,19 +256,8 @@ document.addEventListener('keydown', e => {
 });
 
 async function hydrateSidebarAccount() {
-  const avatar = document.getElementById('sidebarAvatar');
-  const label = document.getElementById('sidebarAccountLabel');
-  const mobAvatar = document.getElementById('mobileAvatar');
-  const mobLabel = document.getElementById('mobileAccountLabel');
   const profile = await loadProfile();
-  const initials = getInitials(profile.full_name);
-  if (initials) {
-    const firstName = profile.full_name.split(/\s+/)[0];
-    if (avatar) avatar.textContent = initials;
-    if (label) label.textContent = firstName;
-    if (mobAvatar) mobAvatar.textContent = initials;
-    if (mobLabel) mobLabel.textContent = firstName;
-  }
+  syncNavUI(profile);
 }
 
 hydrateSidebarAccount();

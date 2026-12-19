@@ -37,33 +37,40 @@
       <a href="/index.html#home"
          class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
                 text-white/85 font-medium transition-all duration-300
-                hover:bg-white/12 hover:text-white overflow-hidden">
+                hover:bg-white/15 hover:text-white overflow-hidden">
         <span class="text-lg w-6 text-center flex-shrink-0">🏠</span>
         <span>Home</span>
       </a>
       <a href="/index.html#our-work"
          class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
                 text-white/85 font-medium transition-all duration-300
-                hover:bg-white/12 hover:text-white overflow-hidden">
+                hover:bg-white/15 hover:text-white overflow-hidden">
         <span class="text-lg w-6 text-center flex-shrink-0">✂️</span>
         <span>Our Work</span>
       </a>
       <a href="/index.html#contact"
          class="sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
                 text-white/85 font-medium transition-all duration-300
-                hover:bg-white/12 hover:text-white overflow-hidden">
+                hover:bg-white/15 hover:text-white overflow-hidden">
         <span class="text-lg w-6 text-center flex-shrink-0">📍</span>
         <span>Contact Us</span>
       </a>
       <a href="/account.html"
          class="sb-link active relative flex items-center gap-3 px-4 py-3 rounded-md
                 text-gold font-semibold transition-all duration-300
-                hover:bg-white/12 hover:text-white overflow-hidden">
+                hover:bg-white/15 hover:text-white overflow-hidden">
         <span id="sidebarAvatar"
               class="w-6 h-6 rounded-full bg-gold/25 border border-gold text-gold text-[11px] font-bold flex items-center justify-center flex-shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
         </span>
         <span id="sidebarAccountLabel">Account</span>
+      </a>
+      <a href="/admin.html" id="nav-admin"
+         class="hidden sb-link relative flex items-center gap-3 px-4 py-3 rounded-md
+                text-gold font-semibold bg-white/10 transition-all duration-300
+                hover:bg-white/20 hover:text-white overflow-hidden">
+        <span class="text-lg w-6 text-center flex-shrink-0">🛠️</span>
+        <span>Admin Panel</span>
       </a>
     </nav>
 
@@ -115,27 +122,41 @@
         </a>
       </div>
     </div>
-    <!-- Horizontal nav links -->
-    <nav class="flex items-center justify-around gap-1 px-2 py-1.5 overflow-x-auto" aria-label="Mobile navigation">
+    <!-- Distinct button nav links -->
+    <nav class="flex items-center justify-center sm:justify-start flex-wrap gap-2 px-3 py-2.5 bg-sidebar/95" aria-label="Mobile navigation">
       <a href="/index.html#home"
-         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/85 hover:text-white whitespace-nowrap transition-colors">
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
         <span>🏠</span><span>Home</span>
       </a>
       <a href="/index.html#our-work"
-         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/85 hover:text-white whitespace-nowrap transition-colors">
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
         <span>✂️</span><span>Our Work</span>
       </a>
       <a href="/index.html#contact"
-         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/85 hover:text-white whitespace-nowrap transition-colors">
+         class="mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold
+                bg-crimson-dark/55 text-white border border-gold/40 shadow-[0_2px_6px_rgba(0,0,0,0.2)]
+                hover:bg-crimson-dark/80 hover:border-gold whitespace-nowrap transition-all duration-200 active:scale-95">
         <span>📍</span><span>Contact</span>
       </a>
       <a href="/account.html"
-         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-gold bg-white/12 whitespace-nowrap transition-colors">
+         class="mob-link active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
+                bg-gold text-crimson-dark border border-gold shadow-[0_2px_8px_rgba(232,160,32,0.35)]
+                whitespace-nowrap transition-all duration-200 active:scale-95">
         <span id="mobileAvatar"
-              class="w-5 h-5 rounded-full bg-gold/25 border border-gold text-gold text-[10px] font-bold flex items-center justify-center flex-shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              class="w-4 h-4 rounded-full bg-crimson text-gold border border-crimson-dark text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-2.5 h-2.5 fill-current"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
         </span>
         <span id="mobileAccountLabel">Account</span>
+      </a>
+      <a href="/admin.html" id="m-nav-admin"
+         class="hidden mob-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
+                bg-crimson text-white border border-gold shadow-[0_2px_8px_rgba(0,0,0,0.25)]
+                hover:bg-crimson-dark whitespace-nowrap transition-all duration-200 active:scale-95">
+        <span>🛠️</span><span>Admin</span>
       </a>
     </nav>
   </header>
@@ -158,17 +179,45 @@
 
       <div class="max-w-4xl mx-auto space-y-6">
 
-        <!-- ═══ SUPABASE AUTH CARD (shown when signed out) ═══ -->
+        <!-- ═══ AUTHENTICATION CARD (shown when signed out) ═══ -->
         <section id="authCard" class="bg-white rounded-2xl border border-gold/70 shadow-[0_8px_30px_rgba(107,16,48,0.08)] p-6 sm:p-8 animate-jump-up jump-delay-1">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-crimson/15">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-crimson/15">
             <div>
-              <h2 class="font-serif text-xl font-bold text-crimson">Sign In or Create Account</h2>
-              <p class="text-xs text-gray-500">Sign in to sync your tailoring profile &amp; measurements securely.</p>
+              <h2 class="font-serif text-xl font-bold text-crimson">Sign In or Verify Account</h2>
+              <p class="text-xs text-gray-500">Verify with WhatsApp OTP (customers &amp; admins) or sign in with email &amp; password.</p>
             </div>
             <div class="inline-flex rounded-full bg-off-white p-1 border border-crimson/20">
               <button id="tabSignIn" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson text-white cursor-pointer border-none">Sign In</button>
               <button id="tabSignUp" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold text-crimson bg-transparent cursor-pointer border-none">Create Account</button>
             </div>
+          </div>
+
+          <!-- WhatsApp OTP Verification (Phone.Email) -->
+          <div class="bg-off-white border border-gold/60 rounded-xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-leaf-green bg-leaf-green/10 px-2.5 py-0.5 rounded-full mb-1.5">
+                <span>●</span> Free WhatsApp OTP Login
+              </div>
+              <p class="text-sm font-semibold text-crimson">Instant Mobile Verification</p>
+              <p class="text-xs text-gray-500 mt-0.5">
+                No password required. Admins: verify your authorized WhatsApp number to unlock the Admin Panel.
+              </p>
+              <p id="phoneAuthFeedback" class="hidden text-xs mt-2"></p>
+            </div>
+            <div class="flex flex-col items-start sm:items-end justify-center flex-shrink-0">
+              <div id="peSigninBtn" class="pe_signin_button" data-client-id=""></div>
+              <button id="fallbackPhoneBtn" type="button"
+                      class="hidden items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-xs shadow cursor-pointer border-none">
+                <span>📱</span>
+                <span>Verify with WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px flex-1 bg-crimson/15"></div>
+            <span class="text-[11px] uppercase tracking-widest text-gray-400 font-semibold">Or Email &amp; Password</span>
+            <div class="h-px flex-1 bg-crimson/15"></div>
           </div>
 
           <form id="authForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -252,6 +301,22 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Admin Quick Access Banner (visible for verified admins) -->
+          <div id="adminQuickBar" class="hidden mt-5 p-4 rounded-xl bg-gradient-to-r from-crimson/5 via-gold/15 to-crimson/5 border border-gold flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-crimson text-gold flex items-center justify-center text-lg shadow-sm">🛠️</span>
+              <div>
+                <p class="text-sm font-bold text-crimson">Admin Access Enabled</p>
+                <p class="text-xs text-gray-600">Add, edit, or remove designs in the "Our Work" gallery.</p>
+              </div>
+            </div>
+            <a id="openAdminPanelBtn" href="/admin.html"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-xs sm:text-sm font-semibold shadow-[0_4px_14px_rgba(139,26,74,0.3)] transition-all duration-200">
+              <span>Open Admin Panel</span>
+              <span>→</span>
+            </a>
           </div>
 
           <!-- Basic Profile Inputs -->
