@@ -117,19 +117,43 @@ const sectionObserver = new IntersectionObserver(
 /* ────────────────────────────────────────
    GALLERY
 ──────────────────────────────────────── */
+const FALLBACK_GALLERY_SVG =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f5e6d3"/><text x="200" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#8B1A4A">नारी DESIGNS</text><text x="200" y="274" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">Photo unavailable</text></svg>'
+  );
+
 function escHtml(str) {
-  return String(str || '')
+  return String(str ?? '')
     .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function safeImageUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return FALLBACK_GALLERY_SVG;
+  if (trimmed.startsWith('/')) {
+    return trimmed.startsWith('//') || trimmed.includes('\\') ? FALLBACK_GALLERY_SVG : trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+      ? trimmed
+      : FALLBACK_GALLERY_SVG;
+  } catch {
+    return FALLBACK_GALLERY_SVG;
+  }
 }
 
 function buildGallery(items) {
   if (!items || !items.length) {
-    galleryGrid.innerHTML = '<p class="col-span-full text-center text-crimson/60 py-10">No photos yet. Add photos in <code class="bg-black/5 px-1 rounded">src/work-data.js</code></p>';
+    galleryGrid.innerHTML = '<p class="col-span-full text-center text-crimson/60 py-10">No photos yet. Upload photos in the <a href="/admin.html" class="underline font-semibold text-crimson">Admin Panel</a>.</p>';
     return;
   }
   galleryGrid.innerHTML = '';
   items.forEach((item, index) => {
+    const safeSrc = safeImageUrl(item.image);
     const card = document.createElement('div');
     card.className = [
       'gallery-card relative rounded-lg overflow-hidden cursor-pointer',
@@ -143,23 +167,33 @@ function buildGallery(items) {
 
     card.innerHTML = `
       <img
-        src="${escHtml(item.image)}"
+        src="${escHtml(safeSrc)}"
         alt="${escHtml(item.title)}"
         loading="lazy"
-        class="w-full h-full object-cover transition-transform duration-400"
-        onerror="this.src='https://placehold.co/400x500/f5e6d3/8B1A4A?text=Photo+${index+1}'">
+        class="w-full h-full object-cover transition-transform duration-400">
       <div class="gallery-card-overlay absolute bottom-0 left-0 right-0 bg-gradient-to-t from-crimson-dark/85 to-transparent
-                  text-white px-2.5 pb-2.5 pt-5 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+                  text-white px-2.5 pb-2.5 pt-5 translate-y-full transition-transform duration-300">
         <p class="text-sm font-semibold leading-tight">${escHtml(item.title)}</p>
       </div>`;
 
-    /* Show overlay on hover via JS (since we can't use group without extra setup) */
+    const imgEl = card.querySelector('img');
+    imgEl.addEventListener('error', () => {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = FALLBACK_GALLERY_SVG;
+    });
+
+    /* Show overlay on hover and keyboard focus */
     const ov = card.querySelector('.gallery-card-overlay');
-    card.addEventListener('mouseenter', () => ov.classList.remove('translate-y-full'));
-    card.addEventListener('mouseleave', () => ov.classList.add('translate-y-full'));
+    const showOv = () => ov.classList.remove('translate-y-full');
+    const hideOv = () => ov.classList.add('translate-y-full');
+    card.addEventListener('mouseenter', showOv);
+    card.addEventListener('mouseleave', hideOv);
+    card.addEventListener('focus', showOv);
+    card.addEventListener('blur', hideOv);
 
     card.addEventListener('click', () => openLightbox(index));
-    card.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') openLightbox(index); });
+    card.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); openLightbox(index); } });
 
     galleryGrid.appendChild(card);
   });
@@ -178,35 +212,65 @@ function buildGallery(items) {
 
 buildGallery(activeGallery);
 
+async function fetchApiGallery() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const res = await fetch('/api/work', { signal: controller.signal });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data.items)) return null;
+    return { items: data.items, storage: data.storage || 'api' };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchSupabaseGallery() {
+  if (!isSupabaseConfigured) return null;
+  try {
+    const { data, error } = await supabase
+      .from('work_gallery')
+      .select('id, title, image, description')
+      .order('sort_order', { ascending: true })
+      .order('id', { ascending: true });
+    if (error || !Array.isArray(data)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 async function loadDynamicGallery() {
-  if (isSupabaseConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('work_gallery')
-        .select('id, title, image, description')
-        .order('sort_order', { ascending: true })
-        .order('id', { ascending: true });
-      if (!error && Array.isArray(data) && data.length) {
-        activeGallery = data;
-        buildGallery(activeGallery);
-        return;
-      }
-    } catch {
-      // Fallback to /api/work
-    }
+  let preferredSource = null;
+  try {
+    preferredSource = localStorage.getItem('nari_gallery_source');
+  } catch {
+    // ignore storage errors
   }
 
-  try {
-    const res = await fetch('/api/work');
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.items) && data.items.length) {
-        activeGallery = data.items;
-        buildGallery(activeGallery);
-      }
-    }
-  } catch {
-    // Fallback to static workGallery when backend is offline
+  const [apiResult, supabaseItems] = await Promise.all([
+    fetchApiGallery(),
+    fetchSupabaseGallery(),
+  ]);
+
+  if (preferredSource === 'api' && apiResult?.storage === 'local-file' && apiResult.items.length) {
+    activeGallery = apiResult.items;
+    buildGallery(activeGallery);
+    return;
+  }
+
+  if (supabaseItems && supabaseItems.length) {
+    activeGallery = supabaseItems;
+    buildGallery(activeGallery);
+    return;
+  }
+
+  if (apiResult && apiResult.items.length) {
+    activeGallery = apiResult.items;
+    buildGallery(activeGallery);
   }
 }
 
@@ -236,7 +300,7 @@ function updateLightboxImage() {
   if (!item) return;
   lbImg.style.opacity = '0';
   setTimeout(() => {
-    lbImg.src   = item.image;
+    lbImg.src   = safeImageUrl(item.image);
     lbImg.alt   = item.title;
     lbTitle.textContent = item.title || '';
     lbDesc.textContent  = item.description || '';

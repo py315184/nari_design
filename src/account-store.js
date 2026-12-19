@@ -157,13 +157,15 @@ export async function loadProfile() {
     return { ...saved, id: null, role: 'customer', authenticated: false, authProvider: null };
   }
 
+  let supabaseRole = 'customer';
+
   if (backendUser) {
     const backendName = [backendUser.firstName, backendUser.lastName].filter(Boolean).join(' ').trim();
     saved = {
       ...saved,
       full_name: saved.full_name || backendName,
       phone: saved.phone || backendUser.fullPhone || '',
-      role: backendUser.role === 'admin' ? 'admin' : saved.role,
+      role: backendUser.role === 'admin' ? 'admin' : 'customer',
       authenticated: true,
       authProvider: supabaseUser ? 'both' : 'phone',
     };
@@ -176,6 +178,7 @@ export async function loadProfile() {
       email: supabaseUser.email || saved.email,
       full_name: supabaseUser.user_metadata?.full_name || saved.full_name,
       phone: supabaseUser.phone || supabaseUser.user_metadata?.phone || saved.phone,
+      role: backendUser?.role === 'admin' ? 'admin' : 'customer',
       authenticated: true,
       authProvider: backendUser ? 'both' : 'supabase',
     };
@@ -187,15 +190,18 @@ export async function loadProfile() {
       .maybeSingle();
 
     if (!error && data) {
+      supabaseRole = data.role === 'admin' ? 'admin' : 'customer';
       saved = {
         ...saved,
         id: data.id,
         full_name: data.full_name || saved.full_name,
         phone: data.phone || saved.phone,
-        role: (data.role === 'admin' || backendUser?.role === 'admin') ? 'admin' : 'customer',
+        role: (supabaseRole === 'admin' || backendUser?.role === 'admin') ? 'admin' : 'customer',
       };
     }
   }
+
+  saved.supabaseRole = supabaseRole;
 
   localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(saved));
   return saved;
